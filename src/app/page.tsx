@@ -152,7 +152,7 @@ export default function HomePage() {
                     Major Projects
                   </div>
                   <p className="text-xs text-[#576560] mt-1 leading-relaxed">
-                    Sahayak, HerVeda, SafeOpen, Budget Eagle
+                    Sahayak, Luma, SafeOpen, Budget Eagle
                   </p>
                 </div>
               </div>

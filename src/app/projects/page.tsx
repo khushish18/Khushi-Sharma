@@ -26,9 +26,11 @@ interface ProjectDetail {
   image: string;
   badge?: string;
   githubUrl?: string;
+  liveUrl?: string;
   visualDescription: string;
   objectFit?: "cover" | "contain";
   bgColor?: string;
+  detailedOverview?: string;
 }
 
 const detailedProjects: ProjectDetail[] = [
@@ -54,33 +56,39 @@ const detailedProjects: ProjectDetail[] = [
     bgColor: "bg-[#000000]",
   },
   {
-    id: "hervedas",
+    id: "luma",
     number: "02",
-    title: "HerVeda",
-    subtitle: "AI-Powered Women's Nutrition Assistant",
+    title: "Luma",
+    subtitle: "Adaptive Cognitive Practice Platform",
     description:
-      "A cross-platform mobile application that analyzes meal images using Google Gemini Vision and provides personalized nutrition recommendations for different women's health conditions.",
-    categories: ["AI/ML", "Mobile App"],
+      "An adaptive cognitive learning platform featuring eight interactive cognitive games designed for neurodivergent children. The platform offers personalized difficulty progression across five levels based on recent session accuracy, enabling an engaging and adaptive learning experience.",
+    categories: ["Web App"],
     technologies: [
-      "React Native",
-      "Expo",
-      "TypeScript",
-      "Google Gemini API",
-      "Expo Router",
-      "Expo Image Picker",
+      "React.js",
+      "Vite",
+      "Tailwind CSS",
+      "Firebase Authentication",
+      "Cloud Firestore",
+      "Chart.js",
+      "jsPDF",
+      "Vitest",
     ],
     features: [
-      "AI-powered meal analysis",
-      "Personalized nutrition guidance",
-      "Support for PCOS, pregnancy, postpartum and menopause",
-      "User onboarding & profile persistence",
+      "Eight interactive cognitive games",
+      "Adaptive difficulty progression across five levels",
+      "Firebase Authentication for secure user management",
+      "Cloud Firestore for progress tracking and data persistence",
+      "Caregiver analytics dashboard for monitoring learning progress",
+      "Downloadable PDF reports for performance insights",
     ],
-    image: "/images/hervedas.png",
-    githubUrl: "https://github.com/khushish18/herveda",
+    image: "/images/luma.jpg",
+    githubUrl: "https://github.com/khushish18/Luma",
+    liveUrl: "https://luma-virid-nine.vercel.app/",
     visualDescription:
-      "HerVeda AI architecture and ecosystem feature flow diagram",
-    objectFit: "contain",
-    bgColor: "bg-[#F4F1EA]",
+      "Child wearing headphones at a sunlit wooden desk using the Luma learning platform",
+    objectFit: "cover",
+    detailedOverview:
+      "Luma separates child practice and caregiver analytics into modular React views backed by an adaptive progression engine (moving-average difficulty across levels 1–5), standardized session metrics, rule-based Spark Coach insights, sensory accessibility controls, and dual localStorage/Firebase persistence with offline outbox recovery.",
   },
   {
     id: "safeopen",
@@ -317,6 +325,18 @@ export default function ProjectsPage() {
                           </Button>
                         )}
 
+                        {project.liveUrl && (
+                          <Button
+                            href={project.liveUrl}
+                            external
+                            variant="secondary"
+                            size="sm"
+                            icon="external"
+                          >
+                            Live Demo
+                          </Button>
+                        )}
+
                         <button
                           type="button"
                           onClick={() =>
@@ -342,7 +362,8 @@ export default function ProjectsPage() {
                             Detailed Implementation Overview:
                           </p>
                           <p>
-                            Project {project.title} reflects iterative prototyping, structured module design, clean API interfaces, and user-centric problem solving. Built using verified tech stacks.
+                            {project.detailedOverview ||
+                              `Project ${project.title} reflects iterative prototyping, structured module design, clean API interfaces, and user-centric problem solving. Built using verified tech stacks.`}
                           </p>
                         </div>
                       )}
